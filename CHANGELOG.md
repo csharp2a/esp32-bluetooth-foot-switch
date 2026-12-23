@@ -12,6 +12,7 @@ Reverse chronological log of notable changes to this project.
 - Firmware: Updated header comments and serial messages from F13 to KEY_SPACE / SPACE
 - README: Added note that MYCALL is a placeholder for operator's callsign
 - README: Added Project Files section linking LICENSE, CHANGELOG.md, ATTRIBUTION.md
+- README: Fixed sign-off to "73 de N8PWM" (author's actual callsign)
 
 ## 2026-12-22
 
