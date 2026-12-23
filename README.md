@@ -4,7 +4,7 @@ A simple, USB-powered Bluetooth push-to-talk (PTT) footswitch interface using th
 
 **Project:** ESP32 Bluetooth Footswitch PTT  
 **Reference firmware:** v1.0.0  
-**Station:** N8PWM  
+**Station:** MYCALL  
 **Verified:** Windows 11 and iPhone (iOS), December 22, 2026
 
 > [!IMPORTANT]
@@ -57,7 +57,7 @@ A simple, USB-powered Bluetooth push-to-talk (PTT) footswitch interface using th
 | macOS | Expected | Not yet tested |
 | Linux | Expected | Not yet tested |
 
-The Windows and iPhone results are based on actual tests by N8PWM. Other platforms, background operation, operation with a locked screen, and loss-of-connection behavior have not been independently verified for this project.
+The Windows and iPhone results are based on actual tests by MYCALL. Other platforms, background operation, operation with a locked screen, and loss-of-connection behavior have not been independently verified for this project.
 
 | ESP32 board | Arduino IDE target | Notes |
 | --- | --- | --- |
@@ -246,6 +246,9 @@ constexpr bool SWITCH_ACTIVE_LOW = true;
 - `DEBOUNCE_MS` — duration required for a stable input.
 - `SWITCH_ACTIVE_LOW` — `true` for normally open contacts, `false` for normally closed contacts.
 
+> [!NOTE]
+> The `HijelHID_BLEKeyboard` constructor uses the third parameter as the **manufacturer name** (shown in Bluetooth device info). Replace `"MYCALL"` with your **operator callsign** (e.g., `"K1ABC"`, `"W1XYZ"`). This is also printed to Serial Monitor on startup.
+
 The reference firmware intentionally excludes the former ESP32-S3 RGB LED code. Original ESP32 development boards vary in onboard LED availability and pin assignment.
 
 ## Compile and Upload
@@ -271,7 +274,7 @@ Expected startup output in the reference firmware:
 ```text
 ESP32 Bluetooth Foot Switch PTT
 Version: 1.0.0
-Station: N8PWM
+Station: MYCALL
 Bluetooth keyboard initialized.
 Device name: Foot Switch PTT
 Waiting for Windows or mobile connection...
@@ -545,7 +548,7 @@ This is the complete Bluetooth sketch based on the working implementation, with 
 /*
  * ESP32 Bluetooth Foot Switch PTT
  * Version: 1.0.0
- * Station: N8PWM
+ * Station: MYCALL  <-- Replace with your operator callsign
  *
  * Board: Original ESP32 / ESP32 Dev Module
  * Libraries: NimBLE-Arduino 2.5.2, HijelHID_BLEKeyboard 0.6.0
@@ -567,7 +570,7 @@ constexpr uint8_t PTT_KEY = KEY_SPACE;
 constexpr uint32_t DEBOUNCE_MS = 25;
 constexpr bool SWITCH_ACTIVE_LOW = true;
 
-HijelHID_BLEKeyboard keyboard("Foot Switch PTT", "N8PWM", 100);
+HijelHID_BLEKeyboard keyboard("Foot Switch PTT", "MYCALL", 100);  // Replace MYCALL with your operator callsign
 
 // State
 bool stablePressed = false;
@@ -594,7 +597,7 @@ void setup() {
     Serial.println("================================");
     Serial.println("ESP32 Bluetooth Foot Switch PTT");
     Serial.println("Version: 1.0.0");
-    Serial.println("Station: N8PWM");
+    Serial.println("Station: MYCALL");
     Serial.println("================================");
 
     keyboard.begin();
@@ -687,10 +690,11 @@ void loop() {
 - [NimBLE-Arduino library catalog](https://www.arduinolibraries.info/libraries/nim-ble-arduino)
 - [HijelHID_BLEKeyboard source and API documentation](https://github.com/HijelHub/HijelHID_BLEKeyboard)
 - [HijelHID_BLEKeyboard library catalog](https://www.arduinolibraries.info/libraries/hijel-hid_ble-keyboard)
+- [ESP32-S3 PTT Foot Switch (baseline)](https://github.com/qetuo/ESP32-S3-Foot-Switch) — original USB HID implementation by qetuo
 - [Microsoft — Pair a Bluetooth device in Windows](https://support.microsoft.com/en-us/windows/hardware/bluetooth/pair-a-bluetooth-device-in-windows)
 - [Apple — Use a physical keyboard with iPhone](https://support.apple.com/en-gb/guide/iphone/ipha4375873f/ios)
 - [QSO One official website](https://qso1.net/)
 
 ---
 
-73 de **N8PWM**
+73 de **MYCALL**

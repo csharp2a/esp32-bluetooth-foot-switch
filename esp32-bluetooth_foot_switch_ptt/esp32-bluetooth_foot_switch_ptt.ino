@@ -1,7 +1,7 @@
 /*
  * ESP32 Bluetooth Foot Switch PTT
  * Version: 1.0.0
- * Callsign: N8PWM
+ * Callsign: MYCALL
  *
  * Board: ESP32 Dev Module
  * Hardware: Original Espressif ESP32
@@ -18,9 +18,9 @@
  * Bluetooth device: Foot Switch PTT
  *
  * Operation:
- *   Pedal pressed  -> F13 key-down
- *   Pedal held     -> F13 remains pressed
- *   Pedal released -> F13 key-up
+ *   Pedal pressed  -> KEY_SPACE key-down
+ *   Pedal held     -> KEY_SPACE remains pressed
+ *   Pedal released -> KEY_SPACE key-up
  */
 
 #include <Arduino.h>
@@ -37,7 +37,7 @@ constexpr bool SWITCH_ACTIVE_LOW = true;
 
 HijelHID_BLEKeyboard keyboard(
     "Foot Switch PTT",
-    "N8PWM",
+    "MYCALL",
     100
 );
 
@@ -74,7 +74,7 @@ void setup() {
     Serial.println("================================");
     Serial.println("ESP32 Bluetooth Foot Switch PTT");
     Serial.println("Version: 1.0.0");
-    Serial.println("Station: N8PWM");
+    Serial.println("Station: MYCALL");
     Serial.println("================================");
 
     // Start Bluetooth HID keyboard.
@@ -150,7 +150,7 @@ void loop() {
 
         pttActive = true;
 
-        Serial.println("PTT ON - F13 DOWN");
+        Serial.println("PTT ON - SPACE DOWN");
     }
 
     // Deactivate PTT.
@@ -159,7 +159,7 @@ void loop() {
 
         pttActive = false;
 
-        Serial.println("PTT OFF - F13 UP");
+        Serial.println("PTT OFF - SPACE UP");
     }
 
     delay(5);
