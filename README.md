@@ -695,6 +695,12 @@ void loop() {
 - [Apple — Use a physical keyboard with iPhone](https://support.apple.com/en-gb/guide/iphone/ipha4375873f/ios)
 - [QSO One official website](https://qso1.net/)
 
+## Project Files
+
+- [LICENSE](LICENSE) — MIT License
+- [CHANGELOG.md](CHANGELOG.md) — Version history (Keep a Changelog format)
+- [ATTRIBUTION.md](ATTRIBUTION.md) — Third-party baseline credit and license analysis
+
 ---
 
 73 de **MYCALL**

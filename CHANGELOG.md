@@ -8,10 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- None yet
+- ATTRIBUTION.md documenting baseline from qetuo/ESP32-S3-Foot-Switch
+- MIT LICENSE (Copyright 2026 Craig Sharp / N8PWM)
 
 ### Changed
-- None yet
+- Firmware: N8PWM → MYCALL placeholder in header, serial output, BLE manufacturer
+- Firmware: F13 → KEY_SPACE in header comments and serial messages
+- README: Added MYCALL placeholder note for operator callsign configuration
 
 ### Deprecated
 - None yet
@@ -20,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - None yet
 
 ### Fixed
-- None yet
+- Documentation drift: code comments and serial messages now match KEY_SPACE
 
 ### Security
 - None yet
