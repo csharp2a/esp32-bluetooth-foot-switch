@@ -61,6 +61,7 @@ A simple, USB-powered Bluetooth push-to-talk (PTT) footswitch interface using th
 - Requires a stable pedal release before arming after startup or reconnection.
 - Sends an all-keys-released report on a new authenticated connection.
 - Diagnostics available over USB serial at 115200 baud.
+- **Onboard blue LED (GPIO 2) lights when the pedal is pressed (PTT active)**, providing visual transmit status.
 - No ESP32-S3, TinyUSB, external pull-up resistor or external USB HID controller required.
 
 ## Compatibility
@@ -100,6 +101,8 @@ Disconnect USB power before making connections. Locate the board's actual GPIO l
 | Tip (T) | GPIO4 (may be marked IO4, D4 or 4) | Momentary PTT input |
 | Sleeve (S) | GND | Ground |
 | Ring (R, TRS only) | Leave unconnected | Not used |
+
+The onboard blue LED (GPIO 2) is used as a transmit indicator and requires no external wiring.
 
 ```text
            Normally open footswitch
@@ -266,7 +269,7 @@ constexpr bool SWITCH_ACTIVE_LOW = true;
 > [!NOTE]
 > The `HijelHID_BLEKeyboard` constructor uses the third parameter as the **manufacturer name** (shown in Bluetooth device info). Replace `"MYCALL"` with your **operator callsign** (e.g., `"K1ABC"`, `"W1XYZ"`). This is also printed to Serial Monitor on startup.
 
-The reference firmware intentionally excludes the former ESP32-S3 RGB LED code. Original ESP32 development boards vary in onboard LED availability and pin assignment.
+The reference firmware uses the onboard blue LED (GPIO 2) as a transmit indicator. Original ESP32 development boards typically have this LED; pin assignment may vary by board.
 
 ## Compile and Upload
 

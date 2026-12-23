@@ -26,6 +26,8 @@
 #include <Arduino.h>
 #include <HijelHID_BLEKeyboard.h>
 
+#define LED_PIN 2
+
 // ==================== Configuration ====================
 
 constexpr uint8_t FOOT_PIN = 4;
@@ -62,6 +64,9 @@ bool readPedal() {
 // ==================== Setup ====================
 
 void setup() {
+    pinMode(LED_PIN, OUTPUT);
+    digitalWrite(LED_PIN, LOW);
+
     Serial.begin(115200);
 
     pinMode(FOOT_PIN, INPUT_PULLUP);
@@ -150,6 +155,8 @@ void loop() {
 
         pttActive = true;
 
+        digitalWrite(LED_PIN, HIGH);
+
         Serial.println("PTT ON - SPACE DOWN");
     }
 
@@ -158,6 +165,8 @@ void loop() {
         keyboard.release(PTT_KEY);
 
         pttActive = false;
+
+        digitalWrite(LED_PIN, LOW);
 
         Serial.println("PTT OFF - SPACE UP");
     }
