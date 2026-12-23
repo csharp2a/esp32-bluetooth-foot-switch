@@ -4,7 +4,7 @@ A simple, USB-powered Bluetooth push-to-talk (PTT) footswitch interface using th
 
 **Project:** ESP32 Bluetooth Footswitch PTT  
 **Reference firmware:** v1.0.0  
-**Station:** MYCALL  
+**Station:** N8PWM  
 **Verified:** Windows 11 and iPhone (iOS), December 22, 2026
 
 > [!IMPORTANT]
@@ -14,24 +14,41 @@ A simple, USB-powered Bluetooth push-to-talk (PTT) footswitch interface using th
 
 ## Table of Contents
 
-- [Features](#features)
-- [Compatibility](#compatibility)
-- [Hardware Requirements](#hardware-requirements)
-- [Wiring and Connections](#wiring-and-connections)
-- [Install Arduino IDE and ESP32 Support](#install-arduino-ide-and-esp32-support)
-- [Install the Required Libraries](#install-the-required-libraries)
-- [Configure Arduino IDE](#configure-arduino-ide)
-- [Prepare the Firmware](#prepare-the-firmware)
-- [Compile and Upload](#compile-and-upload)
-- [Pair with Windows 11](#pair-with-windows-11)
-- [Pair with iPhone and iPad](#pair-with-iphone-and-ipad)
-- [Configure and Test QSO One](#configure-and-test-qso-one)
-- [Daily Operation and Switching Hosts](#daily-operation-and-switching-hosts)
-- [Troubleshooting](#troubleshooting)
-- [Verification Checklist](#verification-checklist)
-- [Reference Firmware](#reference-firmware)
-- [Revision History](#revision-history)
-- [References](#references)
+- [ESP32 Bluetooth Footswitch PTT for QSO One](#esp32-bluetooth-footswitch-ptt-for-qso-one)
+  - [Table of Contents](#table-of-contents)
+  - [Features](#features)
+  - [Compatibility](#compatibility)
+  - [Hardware Requirements](#hardware-requirements)
+  - [Wiring and Connections](#wiring-and-connections)
+  - [Install Arduino IDE and ESP32 Support](#install-arduino-ide-and-esp32-support)
+    - [1. Install Arduino IDE](#1-install-arduino-ide)
+    - [2. Add the Espressif board package](#2-add-the-espressif-board-package)
+  - [Install the Required Libraries](#install-the-required-libraries)
+    - [Method A — Arduino Library Manager](#method-a--arduino-library-manager)
+    - [Method B — Manual ZIP installation (used when the libraries were not listed)](#method-b--manual-zip-installation-used-when-the-libraries-were-not-listed)
+  - [Configure Arduino IDE](#configure-arduino-ide)
+    - [Windows USB-to-UART driver (CP2102)](#windows-usb-to-uart-driver-cp2102)
+  - [Prepare the Firmware](#prepare-the-firmware)
+  - [Compile and Upload](#compile-and-upload)
+  - [Pair with Windows 11](#pair-with-windows-11)
+  - [Pair with iPhone and iPad](#pair-with-iphone-and-ipad)
+  - [Configure and Test QSO One](#configure-and-test-qso-one)
+  - [Daily Operation and Switching Hosts](#daily-operation-and-switching-hosts)
+  - [Troubleshooting](#troubleshooting)
+    - [Compilation error: Set Tools \> USB Mode to 'USB-OTG (TinyUSB)'](#compilation-error-set-tools--usb-mode-to-usb-otg-tinyusb)
+    - [Compilation error: library header not found](#compilation-error-library-header-not-found)
+    - [Compilation error near delay(1) or an unexpected closing brace](#compilation-error-near-delay1-or-an-unexpected-closing-brace)
+    - [ESP32 is not recognized by Windows](#esp32-is-not-recognized-by-windows)
+    - [Failed to connect to ESP32: No serial data received](#failed-to-connect-to-esp32-no-serial-data-received)
+    - [Bluetooth device not found or pairing fails](#bluetooth-device-not-found-or-pairing-fails)
+    - [Bluetooth is paired but the footswitch does not appear to respond](#bluetooth-is-paired-but-the-footswitch-does-not-appear-to-respond)
+    - [QSO One sees the button but does not transmit](#qso-one-sees-the-button-but-does-not-transmit)
+    - [Transmit remains active or repeated key events occur](#transmit-remains-active-or-repeated-key-events-occur)
+  - [Verification Checklist](#verification-checklist)
+  - [Reference Firmware](#reference-firmware)
+  - [Revision History](#revision-history)
+  - [References](#references)
+  - [Project Files](#project-files)
 
 ## Features
 
@@ -57,7 +74,7 @@ A simple, USB-powered Bluetooth push-to-talk (PTT) footswitch interface using th
 | macOS | Expected | Not yet tested |
 | Linux | Expected | Not yet tested |
 
-The Windows and iPhone results are based on actual tests by MYCALL. Other platforms, background operation, operation with a locked screen, and loss-of-connection behavior have not been independently verified for this project.
+The Windows and iPhone results are based on actual tests by N8PWM. Other platforms, background operation, operation with a locked screen, and loss-of-connection behavior have not been independently verified for this project.
 
 | ESP32 board | Arduino IDE target | Notes |
 | --- | --- | --- |

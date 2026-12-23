@@ -13,6 +13,9 @@ Reverse chronological log of notable changes to this project.
 - README: Added note that MYCALL is a placeholder for operator's callsign
 - README: Added Project Files section linking LICENSE, CHANGELOG.md, ATTRIBUTION.md
 - README: Fixed sign-off to "73 de N8PWM" (author's actual callsign)
+- README: Project header "Station:" changed from MYCALL to N8PWM
+- README: Compatibility section "tests by MYCALL" changed to "tests by N8PWM"
+- README: Table of Contents restructured with nested subsections
 
 ## 2026-12-22
 
