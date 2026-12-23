@@ -10,12 +10,15 @@ Reverse chronological log of notable changes to this project.
 - Added ATTRIBUTION.md crediting qetuo/ESP32-S3-Foot-Switch baseline with license analysis
 - Firmware: Replaced N8PWM with MYCALL placeholder in header comment, serial output, and BLE manufacturer string
 - Firmware: Updated header comments and serial messages from F13 to KEY_SPACE / SPACE
+- Firmware: Added onboard blue LED (GPIO 2) indicator — lights when pedal is pressed (PTT active)
 - README: Added note that MYCALL is a placeholder for operator's callsign
 - README: Added Project Files section linking LICENSE, CHANGELOG.md, ATTRIBUTION.md
 - README: Fixed sign-off to "73 de N8PWM" (author's actual callsign)
 - README: Project header "Station:" changed from MYCALL to N8PWM
 - README: Compatibility section "tests by MYCALL" changed to "tests by N8PWM"
 - README: Table of Contents restructured with nested subsections
+- README: Documented LED indicator in Features and Wiring sections
+- README: Updated firmware note about LED usage
 
 ## 2026-12-22
 
